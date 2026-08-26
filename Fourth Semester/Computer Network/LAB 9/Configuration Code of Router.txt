@@ -1,0 +1,56 @@
+Router configuration
+Router>enable
+Router#configure terminal
+
+Router(config)#interface gigabitEthernet 0/0
+Router(config-if)#ip address 10.1.1.1 255.0.0.0
+Router(config-if)#no shutdown
+Router(config-if)#exit
+
+Router(config)#interface gigabitEthernet 0/1
+Router(config-if)#ip address 20.1.1.1 255.0.0.0
+Router(config-if)#no shutdown
+Router(config-if)#exit
+
+Router(config)#access-list 10 deny host 20.1.1.200
+Router(config)#access-list 10 permit any
+
+Router(config)#interface gigabitEthernet 0/1
+Router(config-if)#ip access-group 10 in
+Router(config-if)#exit
+
+Router(config)#exit
+
+Router#show ip interface brief
+Router#show access-lists
+
+
+Server ip Configuration
+IP Address:       10.1.1.100
+Subnet Mask:      255.0.0.0
+Default Gateway:  10.1.1.1
+
+PC0 Ip configuration
+IP Address:       20.1.1.200
+Subnet Mask:      255.0.0.0
+Default Gateway:  20.1.1.1
+
+Laptop 0 Ip configuration
+IP Address:       20.1.1.200
+Subnet Mask:      255.0.0.0
+Default Gateway:  20.1.1.1
+
+Testing
+From PC 0 
+ping 10.1.1.100
+It should Success
+
+From Laptop 0
+ping 10.1.1.100
+Is should Fail
+
+From Server1:
+ping 20.1.1.200
+Expected: Fail
+
+
