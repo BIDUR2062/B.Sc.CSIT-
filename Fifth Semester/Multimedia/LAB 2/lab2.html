@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Based Multimedia</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkblue;
+        }
+
+        section {
+            background-color: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        img {
+            width: 200px;
+            height: 150px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 60%;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: lightblue;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        #dropArea {
+            width: 250px;
+            height: 100px;
+            border: 2px dashed blue;
+            text-align: center;
+            padding: 20px;
+        }
+
+        video, audio {
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Web Based Multimedia Application</h1>
+
+    
+    <section>
+        <h2>1. Insert Text</h2>
+        <p>Welcome to my web-based multimedia application.</p>
+        <p>This webpage demonstrates different HTML multimedia elements.</p>
+    </section>
+
+    
+    <section>
+        <h2>2. Insert Image</h2>
+        <img src="image.jpg" alt="Sample Image">
+    </section>
+
+    
+    <section>
+        <h2>3. Insert Table</h2>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Age</th>
+            </tr>
+
+            <tr>
+                <td>Ram</td>
+                <td>BSc CSIT</td>
+                <td>20</td>
+            </tr>
+
+            <tr>
+                <td>Shyam</td>
+                <td>BCA</td>
+                <td>21</td>
+            </tr>
+        </table>
+    </section>
+
+    
+    <section>
+        <h2>4. Insert Drop Down List</h2>
+
+        <label>Select Your Course:</label>
+
+        <select id="course">
+            <option value="">Select Course</option>
+            <option value="CSIT">BSc CSIT</option>
+            <option value="BCA">BCA</option>
+            <option value="BIT">BIT</option>
+        </select>
+
+        <button onclick="showCourse()">Submit</button>
+
+        <p id="courseResult"></p>
+    </section>
+
+    
+    <section>
+        <h2>5. Radio Button and Submit Button</h2>
+
+        <form onsubmit="showGender(event)">
+
+            <label>Select Gender:</label><br>
+
+            <input type="radio" name="gender" value="Male">
+            Male
+
+            <input type="radio" name="gender" value="Female">
+            Female
+
+            <input type="radio" name="gender" value="Other">
+            Other
+
+            <br><br>
+
+            <input type="submit" value="Submit">
+
+        </form>
+
+        <p id="genderResult"></p>
+    </section>
+
+    
+    <section>
+        <h2>6. Send an E-mail</h2>
+
+        <p>Click the link below to send an email:</p>
+
+        <a href="mailto:bidurkhanal111@gmail.com">
+            Send Email
+        </a>
+    </section>
+
+    
+    <section>
+        <h2>7. Drag and Drop Event</h2>
+
+        <p id="dragItem" draggable="true"
+           ondragstart="dragStart(event)">
+            Drag This Text
+        </p>
+
+        <div id="dropArea"
+             ondragover="allowDrop(event)"
+             ondrop="drop(event)">
+            Drop Here
+        </div>
+    </section>
+
+    
+    <section>
+        <h2>8. Insert Audio</h2>
+
+        <audio controls>
+            <source src="audio.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+    </section>
+
+    
+    <section>
+        <h2>9. Insert Video</h2>
+
+        <video width="400" height="250" controls>
+            <source src="video.mp4" type="video/mp4">
+            Your browser does not support video.
+        </video>
+    </section>
+
+    <script>
+
+        // Dropdown List
+        function showCourse() {
+            let course = document.getElementById("course").value;
+
+            document.getElementById("courseResult").innerHTML =
+                "Selected Course: " + course;
+        }
+
+        // Radio Button
+        function showGender(event) {
+            event.preventDefault();
+
+            let gender = document.querySelector(
+                'input[name="gender"]:checked'
+            );
+
+            if (gender) {
+                document.getElementById("genderResult").innerHTML =
+                    "Selected Gender: " + gender.value;
+            } else {
+                alert("Please select a gender.");
+            }
+        }
+
+        // Drag and Drop
+        function dragStart(event) {
+            event.dataTransfer.setData(
+                "text", event.target.id
+            );
+        }
+
+        function allowDrop(event) {
+            event.preventDefault();
+        }
+
+        function drop(event) {
+            event.preventDefault();
+
+            let data = event.dataTransfer.getData("text");
+
+            event.target.appendChild(
+                document.getElementById(data)
+            );
+        }
+
+    </script>
+
+</body>
+</html>
